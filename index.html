@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Map Journey</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #map {
+            height: 600px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>My Personal Map Journey</h1>
+    <div id="map"></div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+
+    <script>
+        // Initialize the map
+        const map = L.map('map').setView([14.364409791440703, 121.48230752710448], 13); // Default to NYC, you can change coordinates
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Array of important locations
+        const locations = [
+            {
+                name: "M&W Store",
+                coords: [14.364051674244195, 121.48370501030291],
+                note: "This is where I usually buy my groceries"
+            },
+            {
+                name: "Paete Church",
+                coords: [14.364508474679694, 121.48149111454363],
+                note: "I go to church here every Sunday"
+            },
+            {
+                name: "Paete Public Market",
+                coords: [14.364032097452563, 121.47946344807514],
+                note: "I usually shop for fresh produce and fresh vegetables here"
+            },
+            {
+                name: "Kimberland",
+                coords: [14.362265762915715, 121.48449713575363],
+                note: "I love to buy school supplies here"
+            },
+            {
+                name: "Loading and Unloading Zone",
+                coords: [14.363169195987213, 121.48416475509421],
+                note: "This is my waiting spot for a jeep going to LSPU."
+            }
+        ];
+
+        // Add markers for each location
+        locations.forEach(location => {
+            L.marker(location.coords)
+                .bindPopup(`<b>${location.name}</b><br>${location.note}`)
+                .addTo(map);
+        });
+
+        // Fit the map to show all markers
+        const bounds = locations.map(loc => loc.coords);
+        map.fitBounds(bounds);
+    </script>
+</body>
+</html>
